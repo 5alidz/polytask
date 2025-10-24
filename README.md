@@ -1,4 +1,4 @@
-# FULLSTASK
+# PolyTask
 
 Learning new languages starting template + accumlated knowledge and notes for
 later reference.
