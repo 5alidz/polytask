@@ -1,0 +1,21 @@
+use std::io::Write;
+use std::net::TcpListener;
+use std::env;
+
+fn main() -> std::io::Result<()> {
+    let port = env::var("PORT").unwrap_or_else(|_| "{{.Env.port}}".to_string());
+    let addr = format!("127.0.0.1:{port}");
+    println!("🚀 {{.Env.appname}} running on http://{addr}");
+
+    let listener = TcpListener::bind(&addr)?;
+    for stream in listener.incoming() {
+        let mut stream = match stream {
+            Ok(s) => s,
+            Err(e) => { eprintln!("accept error: {e}"); continue; }
+        };
+        let _ = stream.write_all(
+            b"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 5\r\n\r\nHello"
+        );
+    }
+    Ok(())
+}

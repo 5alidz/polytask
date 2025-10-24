@@ -1,0 +1,19 @@
+package main
+
+import (
+  "fmt"
+  "net/http"
+  "os"
+)
+
+// new app {{ .appname }} service
+
+func main() {
+  port := os.Getenv("port")
+  if port == "" { port = "{{ .port }}" }
+  http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+    fmt.Fprintln(w, "Hello from {{ .appname }} service!")
+  })
+  fmt.Printf("🚀 {{ .appname }} running on :%s\n", port)
+  http.ListenAndServe(":"+port, nil)
+}
